@@ -2,7 +2,7 @@
 
 - **Status:** Accepted, 2026-11-25
 - **Issue:** [#394](https://github.com/loominate-if/loominate-if/issues/394), part of [#393](https://github.com/loominate-if/loominate-if/issues/393)
-- **Design:** [Presentation](../DESIGN.md#presentation), [World model](../DESIGN.md#world-model), [ADR 0063](0063-compass.md), [ADR 0124](0124-rooms-on-the-story-map.md)
+- **Design:** [Presentation](../DESIGN.md#presentation), [World model](../DESIGN.md#world-model-library), [ADR 0063](0063-compass.md), [ADR 0124](0124-rooms-on-the-story-map.md)
 
 ## Context
 

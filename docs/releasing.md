@@ -21,7 +21,7 @@ All seven published packages share one version: `core`, `presentation`, `compile
    git push origin v0.2.0
    ```
 
-The [Release workflow](../.github/workflows/release.yml) checks that the tag matches the version, runs every check, packs each package, and publishes it with provenance. A package already published at that version is skipped, so a failed run can be re-run.
+The [Release workflow](https://github.com/loominate-if/loominate-if/blob/main/.github/workflows/release.yml) checks that the tag matches the version, runs every check, packs each package, and publishes it with provenance. A package already published at that version is skipped, so a failed run can be re-run.
 
 ## The first release
 

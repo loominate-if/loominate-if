@@ -110,7 +110,8 @@ Before declaring any task done, run `typecheck`, `lint`, and `test` and make sur
 
 - Public API changes update author-facing docs and examples in the same PR.
 - Code examples in docs must compile; prefer pulling them from tested example files. In `docs/guide/`, a code block right after `<!-- example: path#name -->` is copied from that file (a passage in a `.weft` file, a `// #region name` in TypeScript, or the whole file without `#name`). `pnpm docs:update` refreshes them after an example changes, and `scripts/docs.test.ts` fails if they drift.
-- Decisions that resolve an open question in the design doc get a short ADR in `docs/decisions/` (`NNNN-title.md`: context, decision, consequences) and a matching update to `docs/DESIGN.md`.
+- Decisions that resolve an open question in the design doc get a short ADR in `docs/decisions/` (`NNNN-title.md`: context, decision, consequences) and a matching update to `docs/DESIGN.md`. Run `pnpm docs:update` after adding one, to list it in `docs/decisions/README.md`.
+- `docs/` is the documentation site: docsify on GitHub Pages, from `docs/index.html`, with `docs/_sidebar.md` listing the guide. A new guide page goes in the sidebar. Links in `docs/` name files in `docs/`, with anchors that match a heading; anything else in the repository is linked on GitHub in full. `scripts/docs.test.ts` checks them.
 
 ## Work tracking: GitHub issues
 

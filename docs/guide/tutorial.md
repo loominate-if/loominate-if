@@ -4,7 +4,7 @@ This tutorial builds *The Last Watch*, a short branching story. A lighthouse kee
 
 On the way you'll meet most of what a plain story needs: passages and links, state kept in TypeScript objects, conditions, links that stay hidden or disabled until they can be followed, code that runs when the player arrives or leaves, pauses and page breaks, effects, randomness, and walkthrough tests. There's no world model: a story like this one never needs it.
 
-The finished game is in [`examples/branching-story`](../../examples/branching-story). All the code below is copied from it, and Loominate's own tests build it and play it through, so what you type here works.
+The finished game is in [`examples/branching-story`](https://github.com/loominate-if/loominate-if/tree/main/examples/branching-story). All the code below is copied from it, and Loominate's own tests build it and play it through, so what you type here works.
 
 ## Create the game
 

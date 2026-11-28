@@ -12,7 +12,7 @@ The deciding principle is "Use it or not": a plain branching story must never pa
 
 ### Measurements
 
-[`bench/ui-rendering/`](../../bench/ui-rendering/) builds the same small story three ways on the real `@loominate-if/core`. Each variant has the same features:
+[`bench/ui-rendering/`](https://github.com/loominate-if/loominate-if/tree/main/bench/ui-rendering) builds the same small story three ways on the real `@loominate-if/core`. Each variant has the same features:
 
 - passage text, link buttons, and a continue button;
 - a guarded link shown disabled with its reason;

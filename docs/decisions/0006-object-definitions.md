@@ -3,7 +3,7 @@
 - **Status:** Accepted, 2026-11-16
 - **Issue:** [#4](https://github.com/loominate-if/loominate-if/issues/4)
 - **Design:** [TypeScript modules](../DESIGN.md#typescript-modules), [Core runtime](../DESIGN.md#core-runtime), [Open questions](../DESIGN.md#open-questions)
-- **Prototypes:** [`bench/object-syntax/`](../../bench/object-syntax/README.md)
+- **Prototypes:** [`bench/object-syntax/`](https://github.com/loominate-if/loominate-if/blob/main/bench/object-syntax/README.md)
 
 ## Context
 

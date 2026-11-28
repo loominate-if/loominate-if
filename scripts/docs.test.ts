@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { themeTokens } from "../packages/presentation/src/page/tokens.ts";
+import { decisionIndex, docsFiles, headingAnchors, linkProblems, linkTargets } from "./site.ts";
 import { extract, guides, snippets, updated } from "./snippets.ts";
 
 const repo = join(import.meta.dirname, "..");
@@ -119,5 +120,74 @@ describe("the tutorial", () => {
       );
     expect(snippets(tutorial).map((s) => s.source)).toEqual(expect.arrayContaining(passages));
     expect(tutorial).toContain(`<!-- example: ${example}/story.ts -->`);
+  });
+});
+
+describe("links in docs/, which the documentation site serves alone", () => {
+  it("each name a file there, or a page elsewhere in full", () => {
+    const files = docsFiles(repo);
+    expect(files).toContain("docs/guide/getting-started.md");
+    expect(files.flatMap((f) => linkProblems(repo, f, read(f)))).toEqual([]);
+  });
+
+  it("are found outside code, with titles and anchors", () => {
+    expect(
+      linkTargets(
+        [
+          'See [the guide](guide/world.md#exits "Exits") and ![map](roadmap.svg).',
+          "Not `[code](x.md)`, nor",
+          "```md",
+          "[a block](y.md)",
+          "```",
+        ].join("\n"),
+      ),
+    ).toEqual(["guide/world.md#exits", "roadmap.svg"]);
+  });
+
+  it("say what's wrong: a missing file, or one outside docs/", () => {
+    expect(
+      linkProblems(
+        repo,
+        "docs/guide/tutorial.md",
+        "# Top\n[a](gone.md) [b](../../examples/branching-story) [c](https://example.com/) [d](#top) [e](world.md#exits) [f](world.md#nowhere) [g](#bottom)",
+      ),
+    ).toEqual([
+      "docs/guide/tutorial.md: gone.md names no file.",
+      "docs/guide/tutorial.md: ../../examples/branching-story is outside docs/, which is all the site serves. Link https://github.com/loominate-if/loominate-if/tree/main/examples/branching-story instead.",
+      "docs/guide/tutorial.md: world.md#nowhere names no heading in docs/guide/world.md.",
+      "docs/guide/tutorial.md: #bottom names no heading on this page.",
+    ]);
+  });
+
+  it("take headings' anchors as GitHub and docsify make them", () => {
+    expect([
+      ...headingAnchors(
+        "# What's in it\n## Places and things\n```md\n# Not a heading\n```\n### Exits\n### Exits\n## [Linked](x.md) `code`\n",
+      ),
+    ]).toEqual(["whats-in-it", "places-and-things", "exits", "exits-1", "linked-code"]);
+  });
+});
+
+describe("the decisions' index", () => {
+  it("lists every ADR with its title and status", () => {
+    // Run `pnpm docs:update` after adding an ADR.
+    expect(read("docs/decisions/README.md")).toBe(decisionIndex(repo));
+    expect(decisionIndex(repo)).toContain(
+      "| [0003](0003-ui-rendering-approach.md) | UI rendering approach | Superseded by [ADR 0079](0079-preact-for-presentation.md) |",
+    );
+  });
+});
+
+describe("the site's weft highlighting", () => {
+  it("knows every directive the grammar does", () => {
+    const names = (text: string, list: string) =>
+      [
+        ...(new RegExp(`${list} = \\[([\\s\\S]*?)\\];`).exec(text)?.[1] ?? "").matchAll(
+          /"([^"]+)"/g,
+        ),
+      ].map((m) => m[1]);
+    const grammar = names(read("packages/tree-sitter-weft/grammar.js"), "const DIRECTIVES");
+    expect(grammar.length).toBeGreaterThan(10);
+    expect(names(read("docs/assets/prism-weft.js"), "var directives")).toEqual(grammar);
   });
 });
