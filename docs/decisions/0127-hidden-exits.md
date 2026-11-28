@@ -2,7 +2,7 @@
 
 - **Status:** Accepted, 2026-11-26
 - **Issue:** [#431](https://github.com/loominate-if/loominate-if/issues/431), part of [#393](https://github.com/loominate-if/loominate-if/issues/393)
-- **Design:** [World model](../DESIGN.md#world-model), [ADR 0034](0034-exits-and-directions.md), [ADR 0126](0126-full-map.md)
+- **Design:** [World model](../DESIGN.md#world-model-library), [ADR 0034](0034-exits-and-directions.md), [ADR 0126](0126-full-map.md)
 
 ## Context
 

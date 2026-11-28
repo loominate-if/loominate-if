@@ -10,7 +10,7 @@
     "typecheck": "tsc -b && tsc -p scripts && tsc -p examples/branching-story && tsc -p examples/world-model && tsc -p examples/conversation-demo",
     "lint": "eslint . && prettier --check . && node scripts/check-deps.ts && node scripts/release.ts check",
     "format": "prettier --write .",
-    "docs:update": "node scripts/snippets.ts --update",
+    "docs:update": "node scripts/snippets.ts --update && node scripts/site.ts --update",
     "test": "vitest run",
     "build": "tsc -b && pnpm --filter \"./examples/*\" build",
     "coverage": "pnpm --filter \"./examples/*\" coverage",

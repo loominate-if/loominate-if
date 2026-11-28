@@ -2,7 +2,7 @@
 
 - **Status:** Accepted, 2026-11-26
 - **Issue:** [#396](https://github.com/loominate-if/loominate-if/issues/396), part of [#393](https://github.com/loominate-if/loominate-if/issues/393)
-- **Design:** [World model](../DESIGN.md#world-model), [ADR 0035](0035-knowledge-and-facts.md), [ADR 0125](0125-auto-map.md), [ADR 0126](0126-full-map.md)
+- **Design:** [World model](../DESIGN.md#world-model-library), [ADR 0035](0035-knowledge-and-facts.md), [ADR 0125](0125-auto-map.md), [ADR 0126](0126-full-map.md)
 
 ## Context
 
